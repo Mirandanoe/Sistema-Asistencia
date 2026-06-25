@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Asistencias</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #fbe1ff;
+            margin: 20px;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        .contenedor{
+            width: 80%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .btn{
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            color: black;
+            font-weight: bold;
+        
+
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: rgb(0, 0, 0);
+            display: inline-block;
+            }
+
+            .editar{
+                background-color: #007bff;
+            }
+
+            .eliminar{
+                background-color: #dc3545;
+            }
+        .crear{ background-color: #28a745; }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td{
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th{
+            background-color: #3e3346;
+            color: white;
+        }
+
+        tr:nth-child(even){
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Registro de Asistencias</h1>
+
+    <a href="{% url 'asistencia:asistencia_create' %}" class="btn crear">
+        Registrar Asistencia
+    </a>
+
+    <table>
+        <tr>
+            <th>Docente</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for asistencia in asistencias %}
+        <tr>
+            <td>{{ asistencia.docente.nombre }}</td>
+            <td>{{ asistencia.fecha }}</td>
+            <td>{{ asistencia.get_estado_display }}</td>
+
+            <td>
+            <a href="{% url 'asistencia:asistencia_update' asistencia.pk %}" class="btn editar">
+                Editar
+            </a>
+
+            <a href="{% url 'asistencia:asistencia_delete' asistencia.pk %}" class="btn eliminar">
+                Eliminar
+            </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No hay asistencias registradas.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Docentes</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #fbe1ff;
+            margin: 20px;
+        }
+
+        h1{
+            text-align: center;
+            color: #333;
+        }
+
+        .contenedor{
+            width: 80%;
+            margin: auto;
+            background: rgb(255, 255, 255);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px lightgray;
+        }
+
+        .btn{
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            color: rgb(0, 0, 0);
+            font-weight: bold;
+        }
+
+        .crear{
+            background-color: #28a745;
+        }
+
+        .editar{
+            background-color: #007bff;
+        }
+
+        .eliminar{
+            background-color: #dc3545;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td{
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th{
+            background-color: #3e3346;
+            color: white;
+        }
+
+        tr:nth-child(even){
+            background-color: #f2f2f2;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="contenedor">
+
+    <h1>Lista de Docentes</h1>
+
+    <a href="{% url 'docente:docente_create' %}" class="btn crear">
+        Agregar Docente
+    </a>
+
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>DNI</th>
+            <th>email</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for docente in docentes %}
+        <tr>
+            <td>{{ docente.nombre }}</td>
+            <td>{{ docente.apellido }}</td>
+            <td>{{ docente.dni }}</td>
+            <td>{{ docente.email }}</td>
+            
+
+            <td>
+                <a href="{% url 'docente:docente_update' docente.pk %}" class="btn editar">
+                    Editar
+                </a>
+
+                <a href="{% url 'docente:docente_delete' docente.pk %}" class="btn eliminar">
+                    Eliminar
+                </a>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="3">No hay docentes registrados.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

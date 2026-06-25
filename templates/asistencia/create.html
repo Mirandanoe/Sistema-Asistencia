@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Asistencia</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #fbe1ff;
+            margin: 20px;
+        }
+
+        .contenedor{
+            width: 50%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px lightgray;
+            margin-top: 40px;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input, select{
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .btn{
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .guardar{
+            background-color: #28a745;
+            color: white;
+        }
+
+        .volver{
+            background-color: #a8a8a8;
+            margin-top: 10px;
+            display: inline-block;
+            color: #000000;
+            text-decoration: none;
+        }
+
+        .volver:hover{
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Registrar Asistencia</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn guardar">Guardar</button>
+    </form>
+
+    <a href="{% url 'asistencia:asistencia_list' %}" class="btn volver">
+        Volver
+    </a>
+
+</div>
+
+</body>
+</html>

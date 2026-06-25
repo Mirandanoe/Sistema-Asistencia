@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Docente</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #b5f9ff;
+        }
+
+        .contenedor{
+            width: 50%;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px lightgray;
+        }
+
+        h1{
+            text-align: center;
+            color: #333;
+        }
+
+        form p{
+            margin-bottom: 15px;
+        }
+
+        input, select{
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .btn{
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .volver{
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+    <h1>Registrar Docente</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Guardar
+        </button>
+
+        <a href="{% url 'docente:docente_list' %}" class="volver">
+            Volver
+        </a>
+    </form>
+
+</div>
+
+</body>
+</html>
